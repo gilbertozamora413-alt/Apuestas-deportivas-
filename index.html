@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html><script>
+  async function cargarPartidos() {
+    const res = await fetch("https://api-football-v1.p.rapidapi.com/v3/fixtures?next=5", {
+      method: "GET",
+      headers: {
+        "X-RapidAPI-Key": "4c3b948d01b39d9565b81d97037042c1"
+      }
+    });
+    
+    const data = await res.json();
+    let html = "";
+    
+    data.response.forEach(p => {
+      let local = p.teams.home.name;
+      let visita = p.teams.away.name;
+      
+      // IA simple automática
+      let prob = Math.random() * 0.3 + 0.6;
+      let cuota = Math.random() * 1 + 1.5;
+      let value = (prob * cuota) - 1;
+      
+      let recomendacion = value > 0 ? "✅ Apostar" : "❌ No";
+      
+      html += `
+      <div class="card">
+        <b>${local} vs ${visita}</b><br>
+        Probabilidad: ${(prob*100).toFixed(1)}%<br>
+        Cuota: ${cuota.toFixed(2)}<br>
+        Value: ${value.toFixed(2)}<br>
+        ${recomendacion}
+      </div>
+    `;
+    });
+    
+    document.getElementById("picks").innerHTML = html;
+  }
+</script>     
